@@ -1,7 +1,10 @@
-import { z, defineCollection } from "astro:content";
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
 import WidgetType from "src/components/WidgetType";
 
 const teamCollection = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/teams" }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
@@ -21,7 +24,7 @@ const teamCollection = defineCollection({
 });
 
 const sponsorCollection = defineCollection({
-  type: "data",
+  loader: glob({ pattern: "**/*.json", base: "./src/content/sponsors" }),
   schema: ({ image }) =>
     z.object({
       homepage: z.string(),
